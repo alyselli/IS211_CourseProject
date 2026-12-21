@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | Vice City Files{% endblock %}
+{% block content %}
+<article class="article-page">
+  <a class="back" href="{{ url_for('index') }}">← Back to all posts</a>
+  {% if post.category %}
+    <a class="category" href="{{ url_for('category_posts', category_id=post.category_id) }}">{{ post.category }}</a>
+  {% endif %}
+  <h1>{{ post.title }}</h1>
+  <p class="meta">{{ post.author }} · {{ post.published_date | date_label }}</p>
+  <div class="article-body">{{ post.content | safe }}</div>
+  <p class="meta">Permalink: <a href="{{ url_for('post_detail', post_id=post.id) }}">{{ url_for('post_detail', post_id=post.id) }}</a></p>
+</article>
+{% endblock %}

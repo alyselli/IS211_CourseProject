@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Vice City Files{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="{{ url_for('index') }}">VICE CITY<span>FILES</span></a>
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        {% if g.user %}
+          <a href="{{ url_for('dashboard') }}">Dashboard</a>
+          <form method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+            <button class="nav-button" type="submit">Log out</button>
+          </form>
+        {% else %}
+          <a class="nav-button" href="{{ url_for('login') }}">Log in</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    {% for message in get_flashed_messages() %}
+      <p class="flash" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="wrap footer">
+    <a class="brand small" href="{{ url_for('index') }}">VICE CITY<span>FILES</span></a>
+    <p>An unofficial GTA VI fan blog. IS211 course project.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{% if category %}{{ category.name }} | {% endif %}Vice City Files{% endblock %}
+{% block content %}
+{% if not category %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">AN UNOFFICIAL GTA VI FAN BLOG</p>
+    <h1>Your next stop<br>in <em>Leonida.</em></h1>
+    <p>A place to talk about GTA VI, share theories, and discuss what we want to see in the game.</p>
+    <a class="button" href="#articles">Explore the blog</a>
+  </div>
+  <div class="sunset" aria-hidden="true"><div class="sun"></div><div class="horizon"></div></div>
+</section>
+{% endif %}
+<section id="articles" class="articles">
+  <div class="section-head">
+    <h1 class="section-title">{{ category.name if category else "Latest posts" }}</h1>
+    <a class="subtle" href="{{ url_for('index') }}">All posts</a>
+  </div>
+  <nav class="filters" aria-label="Filter posts by category">
+    <a class="chip {% if not category %}active{% endif %}" href="{{ url_for('index') }}">All</a>
+    {% for item in categories %}
+      <a class="chip {% if category and category.id == item.id %}active{% endif %}" href="{{ url_for('category_posts', category_id=item.id) }}">{{ item.name }}</a>
+    {% endfor %}
+  </nav>
+  <div class="post-grid">
+    {% for post in posts %}
+      <article class="post-card">
+        <div class="card-color color-{{ loop.index0 % 3 }}" aria-hidden="true"></div>
+        <div class="post-card-body">
+          {% if post.category %}
+            <a class="category" href="{{ url_for('category_posts', category_id=post.category_id) }}">{{ post.category }}</a>
+          {% endif %}
+          <h2><a href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a></h2>
+          <p class="meta">{{ post.author }} · {{ post.published_date | date_label }}</p>
+          <p class="excerpt">{{ post.content | striptags | truncate(160) }}</p>
+          <a class="read-more" href="{{ url_for('post_detail', post_id=post.id) }}">Read article →</a>
+          <a class="permalink" href="{{ url_for('post_detail', post_id=post.id) }}">Permalink: /post/{{ post.id }}</a>
+        </div>
+      </article>
+    {% else %}
+      <p class="empty">No published posts here yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

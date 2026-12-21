@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ error.code }} | Vice City Files{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ error.code }} — {{ error.name }}</h1>
+  <p>{{ error.description }}</p>
+  <a class="button" href="{{ url_for('index') }}">Back home</a>
+</section>
+{% endblock %}

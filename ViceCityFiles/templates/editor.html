@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if post else "New" }} post | Vice City Files{% endblock %}
+{% block content %}
+<section class="panel editor">
+  <a class="back" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+  <h1>{{ "Edit post" if post else "New post" }}</h1>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+    <label for="title">Post title</label>
+    <input id="title" name="title" maxlength="160" required value="{{ request.form.get('title', post.title if post else '') }}">
+    <label for="category_id">Category</label>
+    {% set selected_category = request.form.get('category_id', post.category_id if post else '') | string %}
+    <select id="category_id" name="category_id">
+      <option value="">No category</option>
+      {% for category in categories %}
+      <option value="{{ category.id }}" {% if selected_category == category.id | string %}selected{% endif %}>{{ category.name }}</option>
+      {% endfor %}
+    </select>
+    <label for="content">Content (HTML or plain text)</label>
+    <p class="meta helper">Use &lt;p&gt; for paragraphs, &lt;h2&gt; for headings, or &lt;strong&gt; for bold text.</p>
+    <textarea id="content" name="content" rows="12" required>{{ request.form.get('content', post.content if post else '') }}</textarea>
+    {% if not post %}
+    <label class="check"><input type="checkbox" name="published" value="1" {% if request.method == 'GET' or request.form.get('published') == '1' %}checked{% endif %}> Publish immediately</label>
+    {% endif %}
+    <div class="form-actions"><button class="button" type="submit">{{ "Save changes" if post else "Create post" }}</button><a class="secondary" href="{{ url_for('dashboard') }}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}
